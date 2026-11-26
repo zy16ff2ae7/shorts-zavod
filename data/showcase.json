@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "brand": "Theatralka AI Shorts Factory",
+  "tagline": "Автономный AI-конвейер вертикальных видео 24/7 для каналов и агентств",
+  "contact_url": "https://t.me/shorts123_bot",
+  "kpi": {
+    "total_views": 162701,
+    "videos_analyzed": 21,
+    "median_views": 1170,
+    "top_hit_views": 132101,
+    "avg_apv_pct": 73.8,
+    "avg_stay_rate_pct": 53.5,
+    "radar_channels": 11,
+    "radar_outliers": 7
+  },
+  "repost_proof": {
+    "avg_vs_original": 84.8,
+    "min_pairwise": 86.8,
+    "max_pairwise": 100.0,
+    "clones_tested": 3
+  },
+  "visual_styles": [
+    {
+      "id": "pro_v7_noir",
+      "name": "Pro V7 Cinema Noir",
+      "accent_hex": "#e11d2e",
+      "description": "Документальный нуар: белый + алый акцент, 3D LUT Kodak/ARRI, Cover-First карточка, без тряски."
+    },
+    {
+      "id": "hormozi_pop",
+      "name": "Hormozi / Submagic Pop",
+      "accent_hex": "#facc15",
+      "description": "Динамичный поп-стиль: жёлто-золотая подсветка + неоново-зелёный акцент, 1.12× pop, контекстные значки."
+    },
+    {
+      "id": "apple_minimal",
+      "name": "Apple Business Minimal",
+      "accent_hex": "#007aff",
+      "description": "Чистый деловой минимализм для бизнеса и IT: фарфоровый белый + синий акцент, тонкая обводка, ровный ритм."
+    },
+    {
+      "id": "podcast_dual",
+      "name": "Podcast Dual-Cam Studio",
+      "accent_hex": "#f59e0b",
+      "description": "Подкаст-сплит на 2–3 спикера: тёплый янтарный акцент, безопасный центр между экранами, подсветка говорящего."
+    }
+  ],
+  "assets": {
+    "has_cover_board": true,
+    "has_thumb_16x9": true,
+    "has_demo_short": true,
+    "has_before_after": true
+  }
+}

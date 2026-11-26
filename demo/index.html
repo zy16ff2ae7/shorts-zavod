@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>SHORTS ЗАВОД // LIVE DEMO ДЛЯ ПАРТНЁРОВ И СПОНСОРОВ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<style>
+  /* WAVE 59 — PUBLIC READ-ONLY SPONSOR INTERACTIVE STUDIO OS DEMO */
+  :root {
+    --bg: #050507;
+    --rail: #07080c;
+    --panel: #0a0b10;
+    --panel-2: #101219;
+    --panel-3: #171a24;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-hi: rgba(255, 255, 255, 0.17);
+    --white: #ffffff;
+    --ink: #f3f4f8;
+    --ink-2: #a9b0c2;
+    --muted: #6c7386;
+    --red: #e11d2e;
+    --red-hi: #ff2a40;
+    --red-grad: linear-gradient(180deg, #ff2e45 0%, #c81224 58%, #900a17 100%);
+    --red-grad-hi: linear-gradient(180deg, #ff475b 0%, #e11d2e 58%, #a60d1c 100%);
+    --red-dim: rgba(225, 29, 46, 0.16);
+    --red-border: rgba(225, 29, 46, 0.48);
+    --gold: #eab308;
+    --gold-dim: rgba(234, 179, 8, 0.15);
+    --gold-border: rgba(234, 179, 8, 0.42);
+    --green: #22c55e;
+    --display: "Unbounded", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font); -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
+
+  .app-shell { display: grid; grid-template-columns: 74px minmax(0, 1fr); height: 100vh; width: 100vw; overflow: hidden; }
+
+  .nav-rail {
+    background: var(--rail); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; padding: 12px 8px; gap: 6px; z-index: 50;
+  }
+  .rail-logo {
+    width: 38px; height: 38px; margin-bottom: 10px; cursor: pointer;
+    background: linear-gradient(135deg, #ff2a40 0%, #8f0b18 100%);
+    clip-path: polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+    display: grid; place-items: center; box-shadow: 0 0 24px rgba(225, 29, 46, 0.55);
+  }
+  .rail-logo-in {
+    width: 30px; height: 30px; background: linear-gradient(180deg, #1d2029 0%, #090a0e 100%);
+    clip-path: polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+    display: grid; place-items: center;
+  }
+  .rail-logo-in svg { width: 13px; height: 13px; fill: #ff2a40; margin-left: 1px; }
+
+  .nav-btn {
+    width: 58px; padding: 9px 4px 8px; border-radius: 12px;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; font-family: inherit; transition: all .16s;
+  }
+  .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-btn span { font-size: 9.5px; font-weight: 700; }
+  .nav-btn:hover { color: var(--white); background: rgba(255, 255, 255, 0.05); }
+  .nav-btn.active {
+    color: var(--white);
+    background: linear-gradient(180deg, rgba(225, 29, 46, 0.22) 0%, rgba(225, 29, 46, 0.08) 100%);
+    border-color: var(--red-border);
+  }
+  .nav-btn.active svg { stroke: var(--red-hi); }
+  .rail-spacer { flex: 1; }
+  .rail-ext {
+    width: 44px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03); color: var(--muted);
+    display: grid; place-items: center; text-decoration: none; font-size: 13px;
+  }
+  .rail-ext:hover { color: var(--white); border-color: var(--line-hi); }
+
+  .main-col { display: grid; grid-template-rows: 50px minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 0 18px; background: #08090e; border-bottom: 1px solid var(--line);
+  }
+  .tb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .ws-crumb { font-family: var(--display); font-size: 12.5px; font-weight: 900; text-transform: uppercase; color: var(--white); white-space: nowrap; }
+  .ws-crumb span { color: var(--red-hi); }
+  .demo-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 7px;
+    background: var(--gold-dim); border: 1px solid var(--gold-border);
+    font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--gold); letter-spacing: 0.05em; white-space: nowrap;
+  }
+  .demo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .tb-stats { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .tb-stats b { color: var(--white); }
+  .tb-sep { width: 1px; height: 12px; background: var(--line-hi); }
+  .tb-right { display: flex; align-items: center; gap: 8px; }
+
+  .btn {
+    border: none; border-radius: 10px; padding: 9px 15px;
+    font-size: 12.5px; font-weight: 800; font-family: inherit; text-decoration: none;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: all .15s;
+  }
+  .btn-red { background: var(--red-grad); color: #fff; border: 1px solid rgba(255, 140, 155, 0.34); box-shadow: 0 8px 24px -6px rgba(225, 29, 46, 0.65); }
+  .btn-red:hover { background: var(--red-grad-hi); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--ink); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--line-hi); color: #fff; }
+  .btn-gold { background: linear-gradient(180deg, #facc15 0%, #d99706 100%); color: #09090b; }
+
+  .ws { display: none; height: 100%; min-height: 0; overflow: hidden; }
+  .ws.active { display: block; }
+  .ws-flex.active { display: grid; }
+  .ws-scroll { overflow-y: auto; padding: 26px 28px 64px; }
+  .ws-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+
+  /* WORKSPACE 1: STUDIO DEMO */
+  #ws-studio { grid-template-columns: 264px minmax(0, 1fr) 380px; }
+  .media-bin { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .pane-hd { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .pane-title { font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; color: var(--ink-2); }
+  .bin-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .bin-item {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px;
+    padding: 7px; border-radius: 11px; cursor: pointer; background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent; transition: all .15s; align-items: center; text-align: left; width: 100%; font-family: inherit;
+  }
+  .bin-item:hover { background: rgba(255, 255, 255, 0.055); border-color: var(--line); }
+  .bin-item.active { background: linear-gradient(90deg, rgba(225, 29, 46, 0.18) 0%, rgba(20, 22, 30, 0.94) 100%); border-color: var(--red-border); }
+  .bin-th { position: relative; width: 56px; height: 80px; border-radius: 8px; overflow: hidden; background: #000; border: 1px solid rgba(255, 255, 255, 0.1); }
+  .bin-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bin-dur { position: absolute; right: 3px; bottom: 3px; padding: 1px 4px; border-radius: 4px; background: rgba(0, 0, 0, 0.8); font-family: var(--mono); font-size: 9px; font-weight: 700; color: #fff; }
+  .bin-eq { position: absolute; left: 4px; top: 4px; display: none; gap: 2px; align-items: flex-end; height: 12px; padding: 2px 4px; border-radius: 4px; background: var(--red); }
+  .bin-item.active .bin-eq { display: flex; }
+  .bin-eq i { width: 2px; background: #fff; border-radius: 1px; animation: eq .7s ease-in-out infinite alternate; }
+  .bin-eq i:nth-child(2) { animation-delay: .2s; }
+  .bin-eq i:nth-child(3) { animation-delay: .4s; }
+  @keyframes eq { 0% { height: 3px; } 100% { height: 9px; } }
+  .bin-ttl { font-size: 12px; font-weight: 700; line-height: 1.25; color: var(--white); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sc-tag { font-family: var(--mono); font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: var(--gold); color: #09090b; display: inline-block; margin-top: 5px; }
+  .bin-foot { padding: 12px; border-top: 1px solid var(--line); background: #07080c; }
+  .bin-foot-note { font-size: 11px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+
+  /* Center Living Cinema Monitor */
+  .stage-col { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 0; overflow: hidden; background: #030305; }
+  .stage-vp { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 18px 24px; min-height: 0; }
+  #ambilightCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; filter: blur(46px) saturate(1.45) brightness(0.55); transform: scale(1.14); }
+  #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0.72; }
+  .stage-vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 48%, transparent 36%, rgba(3, 3, 5, 0.86) 100%); }
+
+  .vf-hud { position: absolute; top: 14px; left: 16px; right: 16px; z-index: 6; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+  .vf-tag {
+    pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 8px;
+    background: rgba(6, 7, 10, 0.74); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap;
+  }
+  .vf-rec { width: 7px; height: 7px; border-radius: 50%; background: var(--red-hi); box-shadow: 0 0 10px var(--red-hi); animation: pulse 1.4s infinite; }
+  .vf-ctrls { display: flex; gap: 6px; pointer-events: auto; }
+  .vf-btn {
+    border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px;
+    background: rgba(8, 9, 13, 0.74); backdrop-filter: blur(16px);
+    color: var(--white); font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 6px 10px; cursor: pointer;
+  }
+  .vf-btn.on { background: var(--red-grad); border-color: rgba(255, 140, 155, 0.4); }
+
+  .monitor-frame {
+    position: relative; z-index: 5; height: 100%; max-height: calc(100vh - 190px); aspect-ratio: 9 / 16;
+    border-radius: 18px; overflow: hidden; background: #000; border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 36px 100px rgba(0, 0, 0, 0.96), 0 0 64px -20px rgba(225, 29, 46, 0.45); cursor: pointer;
+  }
+  .monitor-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mon-tc-pill {
+    position: absolute; left: 12px; bottom: 12px; z-index: 6; padding: 4px 9px; border-radius: 7px;
+    background: rgba(4, 5, 8, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--white); pointer-events: none;
+  }
+
+  .timeline-bar { background: #08090e; border-top: 1px solid var(--line); padding: 10px 18px 13px; display: flex; flex-direction: column; gap: 8px; z-index: 10; }
+  .tl-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tl-transport { display: flex; align-items: center; gap: 8px; }
+  .tl-play { width: 30px; height: 30px; border-radius: 8px; border: none; background: var(--red-grad); color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 11px; }
+  .tl-tc { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--white); }
+  .tl-tc span { color: var(--muted); }
+  .tl-live-word { font-family: var(--mono); font-size: 11px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+  .tl-tracks { position: relative; height: 64px; border-radius: 10px; overflow: hidden; background: #0d0f16; border: 1px solid var(--line); cursor: pointer; user-select: none; display: flex; flex-direction: column; }
+  .tl-sub-lane { position: relative; height: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); overflow: hidden; }
+  .tl-sub-blk { position: absolute; top: 4px; height: 20px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); font-family: var(--mono); font-size: 8.5px; font-weight: 700; color: var(--ink-2); padding: 0 5px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+  .tl-sub-blk.now { background: var(--red-dim); border-color: var(--red-hi); color: #fff; }
+  .tl-wave-lane { position: relative; flex: 1; display: flex; align-items: center; gap: 2px; padding: 4px 6px; overflow: hidden; }
+  .wf-bar { flex: 1; border-radius: 2px; background: rgba(255, 255, 255, 0.14); }
+  .wf-bar.past { background: linear-gradient(180deg, #ff3a50, #eab308); }
+  .tl-playhead { position: absolute; top: 0; bottom: 0; left: 0%; width: 2px; background: var(--red-hi); box-shadow: 0 0 14px var(--red-hi); pointer-events: none; z-index: 5; }
+
+  /* Right Sponsor Inspector */
+  .inspector { background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .insp-top { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; background: linear-gradient(180deg, rgba(225, 29, 46, 0.09) 0%, transparent 100%); }
+  .insp-title { font-size: 14.5px; font-weight: 800; line-height: 1.28; color: var(--white); }
+  .insp-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .i-tab { border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 7px 3px; cursor: pointer; }
+  .i-tab.active { background: var(--panel-3); color: var(--white); border-color: var(--line-hi); }
+  .insp-body { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .tab-panel { display: none; flex-direction: column; gap: 9px; }
+  .tab-panel.active { display: flex; }
+
+  .sub-line { display: flex; align-items: flex-start; gap: 9px; padding: 6px 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.025); border: 1px solid transparent; cursor: pointer; }
+  .sub-line:hover { border-color: var(--line); }
+  .sub-line.speaking { background: linear-gradient(90deg, rgba(225, 29, 46, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%); border-color: var(--red-border); }
+  .sub-ts { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--gold); flex-shrink: 0; padding-top: 2px; }
+  .sub-txt { font-size: 12.5px; line-height: 1.38; color: var(--ink); }
+
+  .preview-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .preview-box img { width: 100%; border-radius: 8px; display: block; }
+  .preview-lbl { font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--gold); }
+
+  /* Mini Before/After Slider inside Inspector */
+  .ba-mini { position: relative; aspect-ratio: 9 / 14; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--line-hi); cursor: ew-resize; user-select: none; touch-action: none; }
+  .ba-mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .ba-clip { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); pointer-events: none; }
+  .ba-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--red-hi); box-shadow: 0 0 16px var(--red-hi); pointer-events: none; }
+  .ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--red-grad); border: 2px solid #fff; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 900; }
+
+  .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .st-card { padding: 10px; border-radius: 11px; border: 1px solid var(--line); background: #0c0e14; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; font-family: inherit; }
+  .st-card.active { border-color: var(--red-hi); background: rgba(225, 29, 46, 0.12); }
+  .st-demo { height: 38px; border-radius: 7px; background: linear-gradient(135deg, #171a24, #07080b); display: grid; place-items: center; font-weight: 900; font-size: 10.5px; }
+
+  /* WORKSPACES 2, 3, 4 */
+  .reels-shell { display: flex; align-items: center; gap: 28px; justify-content: center; height: 100%; padding: 18px; }
+  .reels-phone { position: relative; height: min(740px, calc(100vh - 96px)); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #000; border: 1px solid var(--line-hi); }
+  .reels-phone video { width: 100%; height: 100%; object-fit: cover; }
+  .reels-overlay { position: absolute; left: 0; right: 0; bottom: 54px; padding: 24px 16px 12px; background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent); pointer-events: none; }
+  .reels-dock { display: flex; flex-direction: column; gap: 10px; width: 230px; }
+  .reels-dock .btn { width: 100%; justify-content: flex-start; }
+
+  .kpi-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .kpi-box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 5px; }
+  .kpi-box.gold { border-color: var(--gold-border); border-top: 2px solid var(--gold); }
+  .kpi-box b { font-family: var(--display); font-size: 24px; font-weight: 900; color: var(--white); }
+  .kpi-box.gold b { color: var(--gold); }
+  .kpi-box span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+
+  .radar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .rc-mult { font-family: var(--display); font-size: 26px; font-weight: 900; color: var(--gold); }
+  .input { background: #06070a; border: 1px solid var(--line-hi); color: #fff; border-radius: 10px; padding: 11px 13px; font-size: 13.5px; font-family: inherit; outline: none; width: 100%; }
+  .input:focus { border-color: var(--red-hi); }
+  .subs-hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 160; padding: 10px 18px; border-radius: 10px; background: var(--red-grad); color: #fff; font-size: 12.5px; font-weight: 800; display: none; box-shadow: 0 12px 36px rgba(225, 29, 46, 0.55); }
+  .toast.show { display: block; }
+
+  @media (max-width: 1100px) {
+    html, body { overflow-y: auto; height: auto; }
+    .app-shell { grid-template-columns: 1fr; grid-template-rows: 1fr 62px; height: auto; min-height: 100vh; }
+    .nav-rail { position: fixed; left: 0; right: 0; bottom: 0; height: 62px; flex-direction: row; justify-content: space-around; padding: 6px; border-right: none; border-top: 1px solid var(--line); }
+    .rail-logo, .rail-spacer, .rail-ext, .tb-stats, .demo-pill { display: none; }
+    .nav-btn { width: auto; flex: 1; padding: 5px 2px; }
+    .main-col { padding-bottom: 68px; overflow: visible; height: auto; grid-template-rows: 50px auto; }
+    #ws-studio { grid-template-columns: 1fr; height: auto; overflow: visible; }
+    .stage-col { order: 1; overflow: visible; }
+    .stage-vp { padding: 52px 12px 12px; min-height: 440px; }
+    .monitor-frame { max-height: 60vh; width: min(290px, 78vw); height: auto; }
+    .media-bin { order: 2; border-right: none; border-top: 1px solid var(--line); height: auto; }
+    .bin-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+    .bin-item { min-width: 210px; width: 210px; flex-shrink: 0; }
+    .bin-foot { display: none; }
+    .inspector { order: 3; border-left: none; border-top: 1px solid var(--line); height: auto; }
+    .kpi-4, .radar-grid { grid-template-columns: 1fr; }
+    .kpi-4 { grid-template-columns: 1fr 1fr; }
+    .reels-shell { flex-direction: column; height: auto; }
+    .reels-dock { width: 100%; max-width: 340px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="nav-rail">
+    <div class="rail-logo" onclick="goWs('studio')" title="SHORTS ЗАВОД DEMO">
+      <div class="rail-logo-in"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+    <button class="nav-btn active" id="nav-studio" onclick="goWs('studio')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      <span>Студия</span>
+    </button>
+    <button class="nav-btn" id="nav-reels" onclick="goWs('reels')">
+      <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+      <span>Reels</span>
+    </button>
+    <button class="nav-btn" id="nav-case" onclick="goWs('case')">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Кейс</span>
+    </button>
+    <button class="nav-btn" id="nav-launch" onclick="goWs('launch')">
+      <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>Запуск</span>
+    </button>
+    <div class="rail-spacer"></div>
+    <a class="rail-ext" href="../" title="Открыть презентацию /showcase">↗</a>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="ws-crumb" id="wsCrumb">SHORTS ЗАВОД <span>// LIVE DEMO</span></div>
+        <div class="demo-pill"><span class="demo-dot"></span>ИНТЕРАКТИВНОЕ ДЕМО ДЛЯ ПАРТНЁРОВ</div>
+        <div class="tb-stats" id="statsLine"></div>
+      </div>
+      <div class="tb-right">
+        <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="../">Презентация</a>
+        <a class="btn btn-red" style="padding:7px 14px;font-size:12px;" id="topTgCta" href="https://t.me/shorts123_bot" target="_blank" rel="noopener">✦ Обсудить проект</a>
+      </div>
+    </header>
+
+    <!-- WORKSPACE 1: LIVE INTERACTIVE STUDIO DEMO -->
+    <div class="ws ws-flex active" id="ws-studio">
+      <aside class="media-bin">
+        <div class="pane-hd">
+          <span class="pane-title">ПРИМЕРЫ AI-SHORTS</span>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--gold);font-weight:800;">NOIR 4K</span>
+        </div>
+        <div class="bin-list" id="binList"></div>
+        <div class="bin-foot">
+          <div class="bin-foot-note">Безопасный режим просмотра: все 4 ролика реальные и собраны нашим конвейером автоматически.</div>
+          <button class="btn btn-red" style="width:100%;padding:9px;" onclick="goWs('launch')">✦ Заказать тест на своём канале</button>
+        </div>
+      </aside>
+
+      <section class="stage-col">
+        <div class="stage-vp">
+          <canvas id="ambilightCanvas"></canvas>
+          <canvas id="fxCanvas"></canvas>
+          <div class="stage-vig"></div>
+          <div class="vf-hud">
+            <div class="vf-tag">
+              <span class="vf-rec"></span>
+              <span>NOIR 4K · 9:16</span>
+              <span style="opacity:.35;">|</span>
+              <span style="color:var(--gold);" id="vfScore">★ 100/100</span>
+            </div>
+            <div class="vf-ctrls">
+              <button class="vf-btn" id="muteBtn" onclick="toggleMute()">🔇 Вкл звук</button>
+              <button class="vf-btn" onclick="goWs('reels')">⛶ Reels</button>
+            </div>
+          </div>
+          <div class="monitor-frame" onclick="togglePlay()">
+            <video id="stageVid" autoplay muted loop playsinline></video>
+            <div class="mon-tc-pill" id="monTc">00:00.0 / 00:00.0</div>
+          </div>
+        </div>
+
+        <div class="timeline-bar">
+          <div class="tl-head">
+            <div class="tl-transport">
+              <button class="tl-play" id="tlPlayBtn" onclick="togglePlay()">❚❚</button>
+              <div class="tl-tc" id="tlTc">00:00.0 <span>/ 00:00.0</span></div>
+            </div>
+            <div class="tl-live-word" id="tlLiveWord">● Прямой эфир субтитров</div>
+          </div>
+          <div class="tl-tracks" id="tlTracks">
+            <div class="tl-sub-lane" id="tlSubLane"></div>
+            <div class="tl-wave-lane" id="tlWaveLane"></div>
+            <div class="tl-playhead" id="tlPlayhead"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="insp-top">
+          <span style="font-family:var(--mono);font-size:10px;font-weight:800;color:var(--gold);">● АВТОСБОРКА ЗА 60 СЕК · NOIR 4K</span>
+          <div class="insp-title" id="inspTitle">Загрузка…</div>
+          <button class="btn btn-red" style="width:100%;" onclick="demoToast('В боевой версии эта кнопка публикует ролик в прайм-слот YouTube + TikTok + Reels + VK в 1 клик')">✦ Выложить в пик (Демо)</button>
+        </div>
+
+        <div class="insp-tabs">
+          <button class="i-tab active" id="it-subs" onclick="switchInspTab('subs')">Титры</button>
+          <button class="i-tab" id="it-pack" onclick="switchInspTab('pack')">Обложки</button>
+          <button class="i-tab" id="it-ba" onclick="switchInspTab('ba')">До/После</button>
+          <button class="i-tab" id="it-style" onclick="switchInspTab('style')">Стили</button>
+        </div>
+
+        <div class="insp-body">
+          <div class="tab-panel active" id="tp-subs">
+            <div class="subs-hint">Таймкоды синхронизированы с видео — кликни по любой строке, чтобы перемотать ролик:</div>
+            <div id="subsWrap" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <div class="tab-panel" id="tp-pack">
+            <div class="preview-box">
+              <span class="preview-lbl">3 АВТО-ОБЛОЖКИ ЗА 1 КЛИК</span>
+              <img src="../assets/cover_board.jpg" alt="3 обложки" />
+            </div>
+            <div class="preview-box">
+              <span class="preview-lbl">ГОРИЗОНТАЛЬНЫЙ СБОРНИК 16:9</span>
+              <img src="../assets/thumb_16x9.jpg" alt="Сборник 16:9" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tp-ba">
+            <div class="subs-hint">Потяни алую шторку влево/вправо — сравни исходник с камеры и наш автоматический 4K-нуар:</div>
+            <div class="ba-mini" id="baMini">
+              <img src="../assets/before_raw.jpg" alt="До" draggable="false" />
+              <div class="ba-clip" id="baClip"><img src="../assets/after_noir4k.jpg" alt="После" draggable="false" /></div>
+              <div class="ba-line" id="baLine"><div class="ba-knob">◄►</div></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tp-style">
+            <div class="subs-hint">4 фирменных стиля титров — переключаются под бренд заказчика в 1 клик:</div>
+            <div class="style-grid" id="styleGrid"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- WORKSPACE 2: FULLSCREEN REELS DEMO -->
+    <div class="ws" id="ws-reels">
+      <div class="reels-shell">
+        <div class="reels-phone">
+          <video id="reelsVid" controls playsinline loop></video>
+          <div class="reels-overlay">
+            <div style="font-family:var(--mono);font-size:11px;font-weight:800;color:var(--gold);" id="reelsIdx">1 / 4</div>
+            <div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px;" id="reelsTtl"></div>
+          </div>
+        </div>
+        <div class="reels-dock">
+          <button class="btn btn-gold" onclick="reelsToStudio()">✎ Смотреть с таймлайном</button>
+          <button class="btn btn-ghost" onclick="reelsStep(-1)">↑ Предыдущий ролик</button>
+          <button class="btn btn-ghost" onclick="reelsStep(1)">↓ Следующий ролик</button>
+          <button class="btn btn-red" onclick="goWs('launch')">✦ Запустить такой завод</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSPACE 3: LIVE CASE STUDY & COMPETITOR RADAR -->
+    <div class="ws ws-scroll" id="ws-case">
+      <div class="ws-inner">
+        <div class="kpi-4" id="caseKpi"></div>
+        <div class="card">
+          <div style="font-family:var(--display);font-size:15px;font-weight:900;text-transform:uppercase;">ДОКАЗАННАЯ <span style="color:var(--red-hi);">УНИКАЛЬНОСТЬ ×5 РЕПОСТОВ</span></div>
+          <div class="subs-hint" id="repostProofTxt"></div>
+        </div>
+        <div>
+          <div style="font-family:var(--display);font-size:15px;font-weight:900;text-transform:uppercase;margin-bottom:14px;">РАДАР ВИРАЛЬНЫХ ХИТОВ <span style="color:var(--red-hi);">КОНКУРЕНТОВ · LIVE</span></div>
+          <div class="radar-grid" id="radarGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSPACE 4: SPONSOR LAUNCH & 60-SEC TEST DRIVE -->
+    <div class="ws ws-scroll" id="ws-launch">
+      <div class="ws-inner" style="max-width:740px;">
+        <div class="card" style="border-top:2px solid var(--red-hi);">
+          <div style="font-family:var(--display);font-size:22px;font-weight:900;text-transform:uppercase;line-height:1.15;">
+            ЗАПУСТИМ <span style="color:var(--red-hi);">SHORTS ЗАВОД</span> НА ТВОЁМ ПРОЕКТЕ
+          </div>
+          <p class="subs-hint" style="font-size:14px;">Оставь ссылку на любой YouTube-канал или тему — за 60 секунд соберём тестовый AI-Short в фирменном 4K-нуаре, 3 обложки и расчёт масштабирования сетки каналов.</p>
+          <form onsubmit="submitSponsorLead(event)" style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+            <input id="spUrl" class="input" placeholder="Ссылка на YouTube-канал или описание проекта…" required />
+            <input id="spContact" class="input" placeholder="@telegram или телефон для связи" />
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+              <button type="submit" class="btn btn-red" id="spBtn">✦ Получить бесплатное демо</button>
+              <a class="btn btn-ghost" id="spTg" href="https://t.me/shorts123_bot" target="_blank" rel="noopener">Написать напрямую в Telegram ↗</a>
+            </div>
+          </form>
+          <div id="spFb" style="display:none;padding:12px 14px;border-radius:10px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.4);color:#dcfce7;font-size:13px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let DATA = null;
+let IDX = 0;
+let CUR_WS = "studio";
+let REELS_IDX = 0;
+let _wave = [];
+let _tt = null;
+
+function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function fmt(n) { return Number(n || 0).toLocaleString("ru-RU"); }
+function fmtDur(sec) { const s = Math.max(0, Math.round(Number(sec || 0))); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function fmtTc(sec) { const n = Math.max(0, Number(sec || 0)); return `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(Math.floor(n % 60)).padStart(2, "0")}.${Math.floor((n % 1) * 10)}`; }
+function demoToast(msg) {
+  const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove("show"), 3800);
+}
+
+const WS_LBL = { studio: "LIVE DEMO СТУДИИ", reels: "ЛЕНТА REELS", case: "КЕЙС И АНАЛИТИКА", launch: "ЗАПУСК ПРОЕКТА" };
+function goWs(ws) {
+  CUR_WS = ws;
+  ["studio", "reels", "case", "launch"].forEach(k => {
+    document.getElementById("ws-" + k).classList.toggle("active", k === ws);
+    document.getElementById("nav-" + k).classList.toggle("active", k === ws);
+  });
+  document.getElementById("wsCrumb").innerHTML = `SHORTS ЗАВОД <span>// ${WS_LBL[ws]}</span>`;
+  const sv = document.getElementById("stageVid");
+  const rv = document.getElementById("reelsVid");
+  if (ws === "reels") { try { sv.pause(); } catch (_) {} REELS_IDX = IDX; renderReels(); }
+  else { try { rv.pause(); rv.removeAttribute("src"); rv.load(); } catch (_) {} if (ws === "studio" && sv.src) sv.play().catch(() => {}); }
+}
+function switchInspTab(t) {
+  ["subs", "pack", "ba", "style"].forEach(k => {
+    document.getElementById("it-" + k).classList.toggle("active", k === t);
+    document.getElementById("tp-" + k).classList.toggle("active", k === t);
+  });
+}
+
+/* 60fps Ambilight + Studio Particles */
+(function initFx() {
+  const amb = document.getElementById("ambilightCanvas");
+  const fx = document.getElementById("fxCanvas");
+  const vid = document.getElementById("stageVid");
+  const actx = amb.getContext("2d"); const fctx = fx.getContext("2d");
+  const pts = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.0003, vy: -0.0003 - Math.random() * 0.0004, r: 1 + Math.random() * 2, gold: Math.random() > 0.65, a: 0.2 + Math.random() * 0.5 }));
+  function resize() { amb.width = 96; amb.height = 64; const r = fx.parentElement.getBoundingClientRect(); fx.width = Math.max(300, Math.floor(r.width)); fx.height = Math.max(200, Math.floor(r.height)); }
+  resize(); window.addEventListener("resize", resize);
+  let fr = 0;
+  (function tick() {
+    fr++;
+    if (CUR_WS === "studio") {
+      if (fr % 3 === 0 && vid && vid.readyState >= 2 && !vid.paused) try { actx.globalAlpha = 0.24; actx.drawImage(vid, 0, 0, amb.width, amb.height); } catch (_) {}
+      fctx.clearRect(0, 0, fx.width, fx.height);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy; if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+        fctx.beginPath(); fctx.arc(p.x * fx.width, p.y * fx.height, p.r, 0, Math.PI * 2);
+        fctx.fillStyle = p.gold ? `rgba(234,179,8,${p.a})` : `rgba(255,58,80,${p.a})`; fctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* Mini Before/After Slider */
+(function initMiniBA() {
+  const st = document.getElementById("baMini");
+  const cl = document.getElementById("baClip");
+  const ln = document.getElementById("baLine");
+  let drag = false;
+  const setP = p => { const x = Math.max(6, Math.min(94, p)); cl.style.clipPath = `inset(0 0 0 ${x}%)`; ln.style.left = x + "%"; };
+  const upd = e => { const r = st.getBoundingClientRect(); setP((((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / Math.max(1, r.width)) * 100); };
+  st.addEventListener("pointerdown", e => { drag = true; st.setPointerCapture(e.pointerId); upd(e); });
+  st.addEventListener("pointermove", e => { if (drag) upd(e); });
+  st.addEventListener("pointerup", () => { drag = false; });
+  setP(50);
+})();
+
+function activeClip() { return (DATA && DATA.clips && DATA.clips[IDX]) || null; }
+function buildWave(seed) {
+  let h = 2166136261; for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  _wave = Array.from({ length: 68 }, (_, i) => { h = Math.imul(h ^ (i + 17), 16777619); return 22 + Math.abs(h % 74); });
+  document.getElementById("tlWaveLane").innerHTML = _wave.map((p, i) => `<div class="wf-bar" id="wfb${i}" style="height:${p}%;"></div>`).join("");
+}
+function renderTimelineSubs(subs, durSec) {
+  const dur = Math.max(1, Number(durSec || 25)); let prev = -1; const out = [];
+  subs.forEach((ln, idx) => {
+    const st = Number(ln.start || 0), en = Math.max(st + 0.35, Number(ln.end || st + 1));
+    if (st === 0 && en - st >= 2.2 && subs.length > 3) return;
+    const left = Math.min(97.5, (st / dur) * 100); if (left < prev) return;
+    const w = Math.min(100 - left, Math.max(2.4, ((en - st) / dur) * 100)); prev = left + Math.min(w, 1.8);
+    out.push(`<div class="tl-sub-blk" id="tlb${idx}" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%;">${esc(ln.text)}</div>`);
+  });
+  document.getElementById("tlSubLane").innerHTML = out.join("");
+}
+
+(function bindVid() {
+  const vid = document.getElementById("stageVid");
+  const pb = document.getElementById("tlPlayBtn");
+  const tr = document.getElementById("tlTracks");
+  vid.addEventListener("play", () => pb.textContent = "❚❚");
+  vid.addEventListener("pause", () => pb.textContent = "▶");
+  vid.addEventListener("timeupdate", () => {
+    const c = activeClip(); const subs = (c && c.subtitles) || [];
+    const cur = vid.currentTime || 0, dur = vid.duration || (c?.duration_sec || 25);
+    const pct = Math.min(100, Math.max(0, (cur / Math.max(0.1, dur)) * 100));
+    document.getElementById("tlPlayhead").style.left = pct.toFixed(2) + "%";
+    document.getElementById("tlTc").innerHTML = `${fmtTc(cur)} <span>/ ${fmtTc(dur)}</span>`;
+    document.getElementById("monTc").textContent = `${fmtTc(cur)} / ${fmtTc(dur)}`;
+    const past = Math.floor((pct / 100) * _wave.length);
+    for (let i = 0; i < _wave.length; i++) { const b = document.getElementById("wfb" + i); if (b) b.classList.toggle("past", i <= past); }
+    let sp = "";
+    subs.forEach((ln, i) => {
+      const act = cur >= Number(ln.start || 0) - 0.08 && cur <= Number(ln.end || ln.start + 1.2) + 0.12;
+      const r = document.getElementById("subR" + i), bl = document.getElementById("tlb" + i);
+      if (r) r.classList.toggle("speaking", act); if (bl) bl.classList.toggle("now", act);
+      if (act) sp = ln.text;
+    });
+    if (sp) document.getElementById("tlLiveWord").textContent = `● ${sp}`;
+  });
+  let dr = false;
+  const scrub = e => { const r = tr.getBoundingClientRect(); vid.currentTime = (Math.max(0, Math.min(r.width, e.clientX - r.left)) / Math.max(1, r.width)) * (vid.duration || 25); };
+  tr.addEventListener("pointerdown", e => { dr = true; tr.setPointerCapture(e.pointerId); scrub(e); });
+  tr.addEventListener("pointermove", e => { if (dr) scrub(e); });
+  tr.addEventListener("pointerup", () => { dr = false; });
+})();
+
+function togglePlay() { const v = document.getElementById("stageVid"); if (v.paused) v.play().catch(() => {}); else v.pause(); }
+function toggleMute() { const v = document.getElementById("stageVid"); v.muted = !v.muted; const b = document.getElementById("muteBtn"); b.textContent = v.muted ? "🔇 Вкл звук" : "🔊 Звук вкл"; b.classList.toggle("on", !v.muted); }
+function seekTo(sec) { const v = document.getElementById("stageVid"); v.currentTime = Math.max(0, Number(sec || 0)); v.play().catch(() => {}); }
+
+function selectClip(i) {
+  if (!DATA || !DATA.clips.length) return;
+  IDX = Math.max(0, Math.min(DATA.clips.length - 1, i));
+  const c = DATA.clips[IDX];
+  document.querySelectorAll(".bin-item").forEach((el, k) => el.classList.toggle("active", k === IDX));
+  const vid = document.getElementById("stageVid");
+  vid.poster = c.thumb_url; vid.src = c.video_url; vid.play().catch(() => {});
+  const img = new Image(); img.onload = () => { try { document.getElementById("ambilightCanvas").getContext("2d").drawImage(img, 0, 0, 96, 64); } catch (_) {} }; img.src = c.thumb_url;
+  document.getElementById("vfScore").textContent = `★ ${c.score}/100`;
+  document.getElementById("inspTitle").textContent = c.title;
+  buildWave(c.id);
+  const subs = c.subtitles || [];
+  renderTimelineSubs(subs, c.duration_sec);
+  document.getElementById("subsWrap").innerHTML = subs.length
+    ? subs.map((ln, idx) => `<div class="sub-line" id="subR${idx}" onclick="seekTo(${Number(ln.start || 0)})"><span class="sub-ts">${esc(fmtDur(ln.start))}</span><div class="sub-txt">${esc(ln.text)}</div></div>`).join("")
+    : `<div class="subs-hint">Встроенные титры Noir 4K.</div>`;
+}
+
+function renderReels() {
+  const c = (DATA && DATA.clips && DATA.clips[REELS_IDX]) || null; if (!c) return;
+  const v = document.getElementById("reelsVid"); v.poster = c.thumb_url; v.src = c.video_url; v.play().catch(() => {});
+  document.getElementById("reelsIdx").textContent = `${REELS_IDX + 1} / ${DATA.clips.length} · ★ ${c.score}/100 · ${fmtDur(c.duration_sec)}`;
+  document.getElementById("reelsTtl").textContent = c.title;
+}
+function reelsStep(d) { if (!DATA || !DATA.clips.length) return; REELS_IDX = (REELS_IDX + d + DATA.clips.length) % DATA.clips.length; renderReels(); }
+function reelsToStudio() { IDX = REELS_IDX; goWs("studio"); selectClip(IDX); }
+
+async function submitSponsorLead(e) {
+  e.preventDefault();
+  const url_or_topic = document.getElementById("spUrl").value.trim();
+  const contact = document.getElementById("spContact").value.trim();
+  const btn = document.getElementById("spBtn"); const fb = document.getElementById("spFb");
+  btn.disabled = true; btn.textContent = "Отправляю…";
+  try {
+    const tg = document.getElementById("spTg")?.href || "https://t.me/shorts123_bot";
+    fb.style.display = "block"; fb.innerHTML = `<b>Заявка подготовлена!</b> Нажмите <a href="${tg}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:800;">Перейти в Telegram →</a> — соберём тестовый пакет под ваш канал.`;
+    document.getElementById("spUrl").value = ""; document.getElementById("spContact").value = "";
+  } catch (err) {
+    fb.style.display = "block"; fb.textContent = "Ошибка: " + err.message;
+  } finally { btn.disabled = false; btn.textContent = "✦ Получить бесплатное демо"; }
+}
+
+fetch("../data/demo-state.json").then(r => r.json()).then(d => {
+  DATA = d;
+  const k = d.kpi || {};
+  document.getElementById("statsLine").innerHTML = `<b>${fmt(k.total_views)}+</b> ПРОСМ<span class="tb-sep"></span>РЕКОРД <b>${fmt(k.top_hit_views)}</b><span class="tb-sep"></span><b>${k.avg_apv_pct}%</b> ДОСМОТР`;
+  if (d.contact_url) { document.getElementById("topTgCta").href = d.contact_url; document.getElementById("spTg").href = d.contact_url; }
+
+  document.getElementById("binList").innerHTML = (d.clips || []).map((c, i) => `
+    <button class="bin-item ${i === 0 ? "active" : ""}" onclick="selectClip(${i})">
+      <div class="bin-th"><img src="${esc(c.thumb_url)}" alt="" /><div class="bin-eq"><i></i><i></i><i></i></div><span class="bin-dur">${esc(fmtDur(c.duration_sec))}</span></div>
+      <div><div class="bin-ttl">${esc(c.title)}</div><span class="sc-tag">★ ${esc(c.score)}</span></div>
+    </button>`).join("");
+
+  document.getElementById("caseKpi").innerHTML = `
+    <div class="kpi-box gold"><b>${fmt(k.total_views)}+</b><span>Живых просмотров на 1 канале</span></div>
+    <div class="kpi-box"><b>${fmt(k.top_hit_views)}</b><span>Рекорд 1 AI-ролика Shorts</span></div>
+    <div class="kpi-box"><b>${k.avg_apv_pct}%</b><span>Средний досмотр зрителей</span></div>
+    <div class="kpi-box"><b>${(d.repost_proof || {}).min_pairwise || 86.8}%–100%</b><span>Уникальность ×5 репост-копий</span></div>`;
+
+  const rp = d.repost_proof || {};
+  document.getElementById("repostProofTxt").textContent =
+    `Матрица попарной уникальности при тиражировании 1 ролика на сетку каналов: средняя уникальность к оригиналу ${rp.avg_vs_original || 84.8}%, между копиями ${rp.min_pairwise || 86.8}%–${rp.max_pairwise || 100}% (чистое зеркало до титров + новый звук и упаковка).`;
+
+  document.getElementById("radarGrid").innerHTML = (d.radar || []).map(o => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <span class="rc-mult">×${Number(o.outlier_x || 0).toFixed(1)}</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);">${fmt(o.views)} просм.</span>
+      </div>
+      <div style="font-size:10.5px;font-weight:800;color:#ff6b7a;text-transform:uppercase;">${esc(o.channel_name)}</div>
+      <div style="font-size:13.5px;font-weight:700;line-height:1.38;">${esc(o.title)}</div>
+    </div>`).join("");
+
+  const sm = [
+    { name: "Noir 4K", active: true, demo: `<span style="color:#fff;">СИЛА</span> <span style="color:#ff2a40;">И ЧЕСТЬ</span>` },
+    { name: "Яркий Pop", active: false, demo: `<span style="color:#facc15;text-shadow:0 2px 0 #000;">СТОП-СКРОЛЛ</span>` },
+    { name: "Минимал", active: false, demo: `<span style="color:#f8fafc;font-weight:600;">Чистая подача</span>` },
+    { name: "Подкаст", active: false, demo: `<span style="background:#e11d2e;color:#fff;padding:2px 6px;border-radius:4px;">ИНТЕРВЬЮ</span>` },
+  ];
+  document.getElementById("styleGrid").innerHTML = sm.map(s => `
+    <button class="st-card ${s.active ? "active" : ""}" onclick="document.querySelectorAll('.st-card').forEach(x=>x.classList.remove('active'));this.classList.add('active');demoToast('Стиль «${s.name}» выбран для предпросмотра')">
+      <div class="st-demo">${s.demo}</div>
+      <div style="font-size:12px;font-weight:800;color:#fff;">${s.name}</div>
+    </button>`).join("");
+
+  if (d.clips && d.clips.length) selectClip(0);
+});
+</script>
+</body>
+</html>
